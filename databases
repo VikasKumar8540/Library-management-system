@@ -1,0 +1,39 @@
+-- 1. Create the Database
+CREATE DATABASE library_system;
+USE library_system;
+
+-- 2. Admin Table
+CREATE TABLE admins (
+    admin_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL -- Store hashed passwords (e.g., MD5 or BCRYPT)
+);
+
+-- 3. Student Table
+CREATE TABLE students (
+    student_id VARCHAR(20) PRIMARY KEY, -- Using ID like 'S101'
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+-- 4. Book Table
+CREATE TABLE books (
+    book_id INT AUTO_INCREMENT PRIMARY KEY,
+    book_name VARCHAR(255) NOT NULL,
+    author VARCHAR(100) NOT NULL,
+    quantity INT NOT NULL, -- Total physical copies
+    available_quantity INT NOT NULL -- Copies currently on shelf
+);
+
+-- 5. Issue Table (The Transaction Table)
+CREATE TABLE issued_books (
+    issue_id INT AUTO_INCREMENT PRIMARY KEY,
+    book_id INT,
+    student_id VARCHAR(20),
+    issue_date DATE NOT NULL,
+    return_date DATE, -- Can be NULL if not yet returned
+    status ENUM('Issued', 'Returned') DEFAULT 'Issued',
+    FOREIGN KEY (book_id) REFERENCES books(book_id),
+    FOREIGN KEY (student_id) REFERENCES students(student_id)
+);
